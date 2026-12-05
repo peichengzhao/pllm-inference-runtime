@@ -1,0 +1,42 @@
+# Python bytecode and package metadata
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Local environments and editors
+.venv/
+.idea/
+.vscode/
+
+# Native build products and runtime logs
+/rdma_bridge/build/
+*.log
+cufile.log
+
+# Generated results and local datasets
+/results/*
+!/results/.gitkeep
+/exp/
+/test_data/
+
+# Manuscript, presentation-draft, and review workspaces
+/paper/
+/pre/
+/pre.md
+/pref.md
+/docs/reviews/
+
+# macOS / Windows metadata
+.DS_Store
+Thumbs.db
+
+# Local runtime databases
+*.sqlite3

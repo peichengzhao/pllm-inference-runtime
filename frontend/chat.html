@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d100f" />
+    <title>PLLM Chat</title>
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/assets/chat.css?v=4" />
+  </head>
+  <body>
+    <div class="chat-app">
+      <header class="chat-topbar">
+        <a class="chat-brand" href="/">
+          <img src="/assets/favicon.ico" alt="PLLM" />
+          <span><strong>PLLM</strong> Chat</span>
+        </a>
+        <div class="runtime-state" id="runtime-state" data-state="loading">
+          <i></i><span id="state-label">正在连接</span><small id="state-detail">PLLM</small>
+        </div>
+        <nav>
+          <a class="toolbar-button" href="/" title="控制中心"><i data-lucide="gauge"></i><span>控制中心</span></a>
+          <button class="icon-button" id="clear-button" title="清空对话"><i data-lucide="trash-2"></i></button>
+        </nav>
+      </header>
+
+      <main class="chat-layout">
+        <aside class="chat-sidebar">
+          <section class="session-browser">
+            <div class="session-browser-heading">
+              <div><span class="eyebrow">CONVERSATIONS</span><h1>对话</h1></div>
+              <button class="icon-button" id="new-chat-button" type="button" title="新对话"><i data-lucide="square-pen"></i></button>
+            </div>
+            <div class="session-list" id="session-list"></div>
+          </section>
+
+          <section class="model-summary">
+            <span class="eyebrow">LOCAL INFERENCE</span>
+            <p id="model-name">正在发现模型...</p>
+          </section>
+
+          <dl class="session-stats">
+            <div><dt>会话消息</dt><dd id="message-count">0</dd></div>
+            <div><dt>推理状态</dt><dd id="session-state">等待</dd></div>
+            <div><dt>后端</dt><dd id="backend-state">探测中</dd></div>
+          </dl>
+
+          <section class="generation-settings">
+            <div class="setting-heading"><label for="temperature">Temperature</label><output id="temperature-value">0.6</output></div>
+            <input id="temperature" type="range" min="0" max="1" step="0.1" value="0.6" />
+            <label for="max-tokens">最大输出</label>
+            <select id="max-tokens">
+              <option value="256">256 tokens</option>
+              <option value="512" selected>512 tokens</option>
+              <option value="1024">1024 tokens</option>
+              <option value="2048">2048 tokens</option>
+            </select>
+          </section>
+
+          <div class="resource-readout">
+            <span>GPU</span><strong id="gpu-value">--</strong>
+            <span>显存</span><strong id="memory-value">--</strong>
+          </div>
+        </aside>
+
+        <section class="conversation" aria-label="对话">
+          <div class="generation-gate" id="generation-gate" data-state="paused" hidden>
+            <div class="generation-gate-icon"><i data-lucide="pause"></i></div>
+            <div>
+              <strong id="generation-gate-title">生成已微暂停</strong>
+              <span id="generation-gate-detail">正在为前台 GPU 任务让渡算力</span>
+            </div>
+            <div class="generation-gate-activity" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite">
+            <div class="empty-state" id="empty-state">
+              <div><i data-lucide="message-square-text"></i></div>
+              <h2>与本机 Nemotron 对话</h2>
+              <p>消息通过 PLLM 代理发送，资源状态与请求连续性会同步记录在控制中心。</p>
+            </div>
+          </div>
+
+          <div class="composer-band">
+            <div class="queue-notice" id="queue-notice" hidden>
+              <i data-lucide="clock-3"></i><span></span>
+            </div>
+            <form class="composer" id="composer">
+              <textarea id="prompt" rows="1" placeholder="输入消息" aria-label="消息"></textarea>
+              <button class="send-button" id="send-button" type="submit" title="发送">
+                <i data-lucide="arrow-up"></i>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/vendor/lucide.min.js"></script>
+    <script src="/assets/chat.js?v=9"></script>
+  </body>
+</html>
